@@ -1,0 +1,7 @@
+node_modules/
+.clasp.json
+npm-debug.log*
+
+# Push manually with 'gh auth refresh -s workflow' if desired
+.github/workflows/
+

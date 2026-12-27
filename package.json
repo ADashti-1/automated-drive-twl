@@ -1,0 +1,19 @@
+{
+  "name": "video-tracker-apps-script",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local validation and deployment tooling for Video Tracker Apps Script.",
+  "scripts": {
+    "check": "node --check < Code.gs && node --check test/video-tracker.test.cjs",
+    "test": "node --test test/video-tracker.test.cjs",
+    "clasp:login": "clasp login",
+    "clasp:push": "clasp push",
+    "clasp:pull": "clasp pull"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.0.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

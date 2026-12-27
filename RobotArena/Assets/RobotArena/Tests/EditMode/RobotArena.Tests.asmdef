@@ -1,0 +1,6 @@
+{
+  "name": "RobotArena.Tests",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

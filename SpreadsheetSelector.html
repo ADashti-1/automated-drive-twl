@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body { color: #202124; font: 14px Arial, sans-serif; margin: 0; }
+    main { padding: 18px; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 24px 0 8px; }
+    .hint, .meta { color: #5f6368; font-size: 12px; line-height: 1.45; }
+    .search { display: flex; gap: 8px; margin: 12px 0; }
+    input { border: 1px solid #dadce0; border-radius: 4px; box-sizing: border-box; font: inherit; min-width: 0; padding: 9px; width: 100%; }
+    button { background: #1a73e8; border: 0; border-radius: 4px; color: #fff; cursor: pointer; font-weight: 600; padding: 9px 12px; }
+    button.secondary { background: #fff; border: 1px solid #dadce0; color: #1967d2; }
+    button:disabled { cursor: wait; opacity: .65; }
+    #results { border-top: 1px solid #e8eaed; }
+    .result { border-bottom: 1px solid #e8eaed; padding: 13px 0; }
+    .name { font-weight: 600; overflow-wrap: anywhere; }
+    .actions { align-items: center; display: flex; justify-content: space-between; margin-top: 9px; }
+    .message { border-radius: 4px; display: none; line-height: 1.4; margin: 12px 0; padding: 9px; }
+    .message.ok { background: #e6f4ea; color: #137333; }
+    .message.error { background: #fce8e6; color: #a50e0e; }
+    .empty { color: #5f6368; padding: 16px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Video Tracker</h1>
+    <div class="hint">Select the Google Sheet this account should use for tracking.</div>
+    <div id="message" class="message"></div>
+    <h2>Search Google Sheets</h2>
+    <div class="search">
+      <input id="query" type="search" placeholder="Walking Videos or TWL" aria-label="Search Google Sheets">
+      <button id="searchButton" onclick="search()">Search</button>
+    </div>
+    <div id="results"></div>
+    <h2>Enter Google Sheet URL manually</h2>
+    <div class="hint">Paste a Google Sheets URL or spreadsheet ID only if the sheet is not found above.</div>
+    <div class="search">
+      <input id="manual" type="text" placeholder="https://docs.google.com/spreadsheets/d/..." aria-label="Google Sheet URL or ID">
+      <button class="secondary" onclick="selectManual()">Select</button>
+    </div>
+  </main>
+  <script>
+    function byId(id) { return document.getElementById(id); }
+    function message(text, kind) { const el = byId('message'); el.textContent = text; el.className = 'message ' + kind; el.style.display = 'block'; }
+    function setBusy(busy) { byId('searchButton').disabled = busy; }
+    function search() {
+      setBusy(true); byId('results').innerHTML = '<div class="empty">Searching accessible Google Sheets...</div>';
+      google.script.run.withSuccessHandler(render).withFailureHandler(showError).searchSpreadsheets(byId('query').value);
+    }
+    function render(items) {
+      setBusy(false);
+      if (!items.length) { byId('results').innerHTML = '<div class="empty">No accessible Google Sheets matched that search.</div>'; return; }
+      byId('results').innerHTML = items.map(function(item) {
+        return '<div class="result"><div class="name">' + html(item.name) + '</div><div class="meta">Last modified: ' + html(item.modified) + '</div><div class="actions"><a class="meta" href="' + html(item.url) + '" target="_blank">Open</a><button onclick="selectSheet(\'' + js(item.id) + '\')">Select</button></div></div>';
+      }).join('');
+    }
+    function selectSheet(id) { select(id); }
+    function selectManual() { select(byId('manual').value); }
+    function select(value) { google.script.run.withSuccessHandler(function(info) { message('Tracking spreadsheet changed successfully: ' + info.name, 'ok'); }).withFailureHandler(showError).selectTrackingSpreadsheet(value); }
+    function showError(error) { setBusy(false); message(error && error.message ? error.message : String(error), 'error'); }
+    function html(value) { return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    function js(value) { return String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+    byId('query').addEventListener('keydown', function(event) { if (event.key === 'Enter') search(); });
+    search();
+  </script>
+</body>
+</html>

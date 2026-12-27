@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "components": [
+    {"id":"chassis-basic","name":"Basic Chassis","category":"Chassis","mass":3.2,"cost":120,"sizeX":1.8,"sizeY":0.25,"sizeZ":1.2,"strength":70,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"frame-aluminium","name":"Aluminium Frame","category":"Structural","mass":1.4,"cost":75,"sizeX":1.1,"sizeY":0.15,"sizeZ":0.15,"strength":58,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"frame-carbon","name":"Carbon Fibre Frame","category":"Structural","mass":0.7,"cost":180,"sizeX":1.1,"sizeY":0.12,"sizeZ":0.12,"strength":42,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"armour-plate","name":"Armour Plate","category":"Structural","mass":2.3,"cost":105,"sizeX":0.8,"sizeY":0.1,"sizeZ":0.7,"strength":95,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"wheel-small","name":"Small Wheel","category":"Wheel","mass":0.35,"cost":30,"sizeX":0.35,"sizeY":0.35,"sizeZ":0.12,"strength":30,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"wheel-large","name":"Large Wheel","category":"Wheel","mass":0.8,"cost":55,"sizeX":0.6,"sizeY":0.6,"sizeZ":0.18,"strength":48,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"wheel-omni","name":"Omni Wheel","category":"Wheel","mass":0.55,"cost":85,"sizeX":0.42,"sizeY":0.42,"sizeZ":0.16,"strength":35,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"track-kit","name":"Track Kit","category":"Wheel","mass":2.1,"cost":180,"sizeX":0.42,"sizeY":0.35,"sizeZ":1.1,"strength":80,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"motor-dc-small","name":"Small DC Motor","category":"Motor","mass":0.45,"cost":60,"sizeX":0.26,"sizeY":0.26,"sizeZ":0.45,"strength":25,"maxVoltage":7.4,"maxCurrent":3.2,"rpm":520,"torque":1.4,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"motor-dc-torque","name":"High Torque Motor","category":"Motor","mass":0.85,"cost":115,"sizeX":0.34,"sizeY":0.34,"sizeZ":0.55,"strength":42,"maxVoltage":12,"maxCurrent":7.5,"rpm":280,"torque":5.8,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"motor-dc-speed","name":"High Speed Motor","category":"Motor","mass":0.62,"cost":130,"sizeX":0.28,"sizeY":0.28,"sizeZ":0.48,"strength":30,"maxVoltage":12,"maxCurrent":5.4,"rpm":1200,"torque":2.1,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"servo-standard","name":"Servo Motor","category":"Motor","mass":0.18,"cost":38,"sizeX":0.2,"sizeY":0.1,"sizeZ":0.24,"strength":20,"maxVoltage":6,"maxCurrent":1.4,"rpm":60,"torque":1.8,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"driver-10a","name":"10A Motor Driver","category":"Electronics","mass":0.22,"cost":42,"sizeX":0.3,"sizeY":0.06,"sizeZ":0.2,"strength":10,"maxVoltage":12,"maxCurrent":10,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"driver-25a","name":"25A Motor Driver","category":"Electronics","mass":0.38,"cost":96,"sizeX":0.4,"sizeY":0.08,"sizeZ":0.3,"strength":12,"maxVoltage":24,"maxCurrent":25,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"battery-7v4","name":"7.4V 2200mAh Battery","category":"Battery","mass":0.19,"cost":48,"sizeX":0.13,"sizeY":0.04,"sizeZ":0.07,"strength":5,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":16.3,"batteryVoltage":7.4,"batteryAmps":10},
+    {"id":"battery-12v","name":"12V 5000mAh Battery","category":"Battery","mass":0.55,"cost":105,"sizeX":0.18,"sizeY":0.06,"sizeZ":0.11,"strength":8,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":60,"batteryVoltage":12,"batteryAmps":20},
+    {"id":"processor-core","name":"Arena Core Controller","category":"Electronics","mass":0.12,"cost":70,"sizeX":0.16,"sizeY":0.03,"sizeZ":0.12,"strength":6,"maxVoltage":5,"maxCurrent":0.4,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"sensor-ultrasonic","name":"Ultrasonic Sensor","category":"Sensor","mass":0.05,"cost":25,"sizeX":0.05,"sizeY":0.03,"sizeZ":0.03,"strength":4,"maxVoltage":5,"maxCurrent":0.03,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"sensor-imu","name":"IMU Sensor","category":"Sensor","mass":0.02,"cost":40,"sizeX":0.03,"sizeY":0.02,"sizeZ":0.03,"strength":3,"maxVoltage":5,"maxCurrent":0.02,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"weapon-pusher","name":"Pusher Blade","category":"Weapon","mass":1.4,"cost":90,"sizeX":1.0,"sizeY":0.22,"sizeZ":0.15,"strength":60,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"weapon-disc","name":"Spinning Disc","category":"Weapon","mass":1.1,"cost":150,"sizeX":0.55,"sizeY":0.1,"sizeZ":0.55,"strength":45,"maxVoltage":12,"maxCurrent":5,"rpm":1800,"torque":2.8,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0},
+    {"id":"bumper","name":"Defensive Bumper","category":"Weapon","mass":0.7,"cost":45,"sizeX":1.2,"sizeY":0.2,"sizeZ":0.12,"strength":85,"maxVoltage":0,"maxCurrent":0,"rpm":0,"torque":0,"batteryWh":0,"batteryVoltage":0,"batteryAmps":0}
+  ]
+}
